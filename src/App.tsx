@@ -185,6 +185,10 @@ export default function App() {
       </header>
 
       <main className="app-main" id="main-content" tabIndex={-1}>
+        {repoState && !repoState.loading && !repoState.error && entries.length > 0 && (
+          <StatsStrip entries={entries} today={today} />
+        )}
+
         {dueSoon.length > 0 && view !== 'add' && (
           <DueSoonBanner entries={dueSoon} notifState={notifState} onEnable={enableNotifications} />
         )}
@@ -221,6 +225,31 @@ export default function App() {
 }
 
 // ---------------------------------------------------------------- banner
+
+function StatsStrip({ entries, today }: { entries: ReceiptWithDeadlines[]; today: string }) {
+  const counts = { open: 0, 'closing-soon': 0, expired: 0 };
+  for (const entry of entries) {
+    for (const d of entry.deadlines) {
+      counts[deadlineStatus(d.endsOn, today)] += 1;
+    }
+  }
+  return (
+    <div className="stats-strip" role="group" aria-label="Deadline summary">
+      <div className="stat" style={{ '--stat-color': 'var(--success)' } as React.CSSProperties}>
+        <span className="stat-value" data-testid="stat-open">{counts.open}</span>
+        <span className="stat-label">Open windows</span>
+      </div>
+      <div className="stat" style={{ '--stat-color': 'var(--warning)' } as React.CSSProperties}>
+        <span className="stat-value" data-testid="stat-closing">{counts['closing-soon']}</span>
+        <span className="stat-label">Closing soon</span>
+      </div>
+      <div className="stat" style={{ '--stat-color': 'var(--danger)' } as React.CSSProperties}>
+        <span className="stat-value" data-testid="stat-expired">{counts.expired}</span>
+        <span className="stat-label">Expired</span>
+      </div>
+    </div>
+  );
+}
 
 function DueSoonBanner({ entries, notifState, onEnable }: {
   entries: ReturnType<typeof dueSoonEntries>;
