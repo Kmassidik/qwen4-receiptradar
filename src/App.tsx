@@ -11,6 +11,23 @@ import { dueSoonEntries, notificationState, requestNotifications, showReminderNo
 
 type View = 'receipts' | 'timeline' | 'add';
 
+type ThemeMode = 'light' | 'dark' | 'system';
+
+function resolveTheme(mode: ThemeMode): 'light' | 'dark' {
+  if (mode !== 'system') return mode;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function initialThemeMode(): ThemeMode {
+  try {
+    const saved = localStorage.getItem('receiptradar-theme');
+    if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+  } catch {
+    // storage unavailable
+  }
+  return 'system';
+}
+
 interface RepoState {
   repo: ReceiptRepository;
   entries: ReceiptWithDeadlines[];
@@ -27,6 +44,19 @@ export default function App() {
   const [repoState, setRepoState] = useState<RepoState | null>(null);
   const [filter, setFilter] = useState<ReceiptFilter>({});
   const [notifState, setNotifState] = useState<NotificationState>('default');
+  const [themeMode, setThemeMode] = useState<ThemeMode>(initialThemeMode);
+  const theme = resolveTheme(themeMode);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.classList.toggle('auto', themeMode === 'system');
+    try {
+      localStorage.setItem('receiptradar-theme', themeMode);
+    } catch {
+      // storage unavailable
+    }
+  }, [theme, themeMode]);
   const repoRef = useRef<ReceiptRepository | null>(null);
 
   const refresh = useCallback(async () => {
@@ -110,6 +140,14 @@ export default function App() {
             <p className="tagline">Receipts, return windows &amp; warranties — on your device only.</p>
           </div>
         </div>
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          onClick={() => setThemeMode(theme === 'dark' ? 'light' : 'dark')}
+        >
+          {theme === 'dark' ? '☀' : '🌙'}
+        </button>
         <nav className="tab-list" aria-label="Main views">
           <button
             type="button"
