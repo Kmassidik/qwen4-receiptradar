@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.env*
+test-results/
+playwright-report/
+blob-report/
+tsconfig.tsbuildinfo
+.DS_Store
