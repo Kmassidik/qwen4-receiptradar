@@ -132,6 +132,10 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      {/* WCAG 2.4.1: skip link so keyboard users jump past the header. */}
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <header className="app-header">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">🧾</span>
@@ -143,6 +147,7 @@ export default function App() {
         <button
           type="button"
           className="theme-toggle"
+          data-testid="theme-toggle"
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           onClick={() => setThemeMode(theme === 'dark' ? 'light' : 'dark')}
         >
@@ -152,6 +157,7 @@ export default function App() {
           <button
             type="button"
             className="tab-button"
+            data-testid="tab-receipts"
             aria-selected={view === 'receipts'}
             onClick={() => setView('receipts')}
           >
@@ -160,6 +166,7 @@ export default function App() {
           <button
             type="button"
             className="tab-button"
+            data-testid="tab-timeline"
             aria-selected={view === 'timeline'}
             onClick={() => setView('timeline')}
           >
@@ -168,6 +175,7 @@ export default function App() {
           <button
             type="button"
             className="tab-button"
+            data-testid="tab-add"
             aria-selected={view === 'add'}
             onClick={() => setView('add')}
           >
@@ -176,7 +184,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="app-main">
+      <main className="app-main" id="main-content" tabIndex={-1}>
         {dueSoon.length > 0 && view !== 'add' && (
           <DueSoonBanner entries={dueSoon} notifState={notifState} onEnable={enableNotifications} />
         )}
@@ -277,10 +285,10 @@ function ReceiptsView({ state, filter, setFilter, entries, totalCount, today, on
         <div className="card-header">
           <h2>Your receipts</h2>
           <div className="row">
-            <button type="button" className="btn btn-secondary btn-sm" onClick={onExport} disabled={totalCount === 0}>
+            <button type="button" className="btn btn-secondary btn-sm" data-testid="export-csv" onClick={onExport} disabled={totalCount === 0}>
               Export CSV
             </button>
-            <button type="button" className="btn btn-primary btn-sm" onClick={onAdd}>
+            <button type="button" className="btn btn-primary btn-sm" data-testid="add-receipt-btn" onClick={onAdd}>
               + Add receipt
             </button>
           </div>
@@ -720,6 +728,7 @@ function AddReceiptView({ repo, onSaved, onCancel }: AddReceiptViewProps) {
           <input
             ref={fileInputRef}
             type="file"
+            data-testid="ocr-file-input"
             accept="image/*"
             capture="environment"
             className="sr-only"
@@ -915,7 +924,7 @@ function AddReceiptView({ repo, onSaved, onCancel }: AddReceiptViewProps) {
 
           <div className="form-actions">
             <button type="button" className="btn btn-ghost" onClick={onCancel}>Cancel</button>
-            <button type="submit" className="btn btn-primary">Save receipt</button>
+            <button type="submit" className="btn btn-primary" data-testid="save-receipt">Save receipt</button>
           </div>
         </form>
       </div>
