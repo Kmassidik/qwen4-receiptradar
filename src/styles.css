@@ -1,38 +1,41 @@
 :root {
-  /* ---- color tokens: warm "thermal receipt paper" light theme ---- */
-  --background: #f5f2ea;
-  --foreground: #1c1917;
-  --card: #fffdf8;
-  --card-foreground: #1c1917;
+  /* ---- color tokens: light theme (kept for the theme toggle) ---- */
+  --background: #f4f4f6;
+  --foreground: #1c1c1f;
+  --card: #ffffff;
+  --card-foreground: #1c1c1f;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  /* deep teal brand signal */
-  --primary: #0f766e;
-  --primary-foreground: #f0fdfa;
-  --secondary: #ece7da;
-  --secondary-foreground: #1c1917;
-  --muted: #ece7da;
-  --muted-foreground: #57534e;
-  --accent: #e2dccc;
-  --accent-foreground: #1c1917;
+  --popover-foreground: #1c1c1f;
+  /* indigo-violet brand signal (from the reference's chip palette) */
+  --primary: #4f46e5;
+  --primary-foreground: #eef2ff;
+  --secondary: #e9e9ee;
+  --secondary-foreground: #1c1c1f;
+  --muted: #e9e9ee;
+  --muted-foreground: #55555e;
+  --accent: #e4e4ea;
+  --accent-foreground: #1c1c1f;
   --destructive: #dc2626;
   --destructive-foreground: #fef2f2;
-  --border: #e3ddcd;
-  --input: #cfc8b6;
-  --ring: #0f766e;
+  --border: #dcdce2;
+  --input: #c9c9d2;
+  --ring: #4f46e5;
+  /* white-paper card interior tokens (light theme: same as shell) */
+  --card-border: #e4e4ea;
+  --card-muted: #55555e;
 
-  /* semantic status colors (deadline states) — darkened for AA badge text */
-  --success: #166534;
+  /* semantic status colors (deadline states) */
+  --success: #15803d;
   --success-foreground: #f0fdf4;
-  --success-muted: rgba(22, 101, 52, 0.12);
-  --warning: #92400e;
+  --success-muted: rgba(21, 128, 61, 0.12);
+  --warning: #b45309;
   --warning-foreground: #fffbeb;
-  --warning-muted: rgba(146, 64, 14, 0.12);
-  --danger: #b91c1c;
+  --warning-muted: rgba(180, 83, 9, 0.12);
+  --danger: #dc2626;
   --danger-foreground: #fef2f2;
-  --danger-muted: rgba(185, 28, 28, 0.1);
-  --info: #075985;
-  --info-muted: rgba(7, 89, 133, 0.1);
+  --danger-muted: rgba(220, 38, 38, 0.1);
+  --info: #4f46e5;
+  --info-muted: rgba(79, 70, 229, 0.1);
 
   /* ---- spacing scale (4px base) ---- */
   --space-1: 0.25rem;
@@ -76,38 +79,42 @@
 /* Dark theme: explicit .dark class wins; otherwise follow the OS when
    the user has not made a choice (:root.auto + dark preference). */
 .dark {
-  /* warm charcoal dark theme — same teal signal, paper becomes slate */
-  --background: #121110;
-  --foreground: #f5f2ea;
-  --card: #1c1a18;
-  --card-foreground: #f5f2ea;
-  --popover: #211f1c;
-  --popover-foreground: #f5f2ea;
-  --primary: #2dd4bf;
-  --primary-foreground: #042f2e;
-  --secondary: #292623;
-  --secondary-foreground: #f5f2ea;
-  --muted: #292623;
-  --muted-foreground: #a8a29e;
-  --accent: #292623;
-  --accent-foreground: #f5f2ea;
+  /* dark theme modeled on the Receipt Management App reference:
+     charcoal shell, white receipt cards, periwinkle chips */
+  --background: #141416;
+  --foreground: #f2f2f4;
+  --card: #ffffff;
+  --card-foreground: #1c1c1f;
+  --popover: #1d1d20;
+  --popover-foreground: #f2f2f4;
+  --primary: #818cf8;
+  --primary-foreground: #1e1b4b;
+  --secondary: #232326;
+  --secondary-foreground: #f2f2f4;
+  --muted: #232326;
+  --muted-foreground: #a3a3ad;
+  --accent: #2a2a2e;
+  --accent-foreground: #f2f2f4;
   --destructive: #ef4444;
   --destructive-foreground: #fef2f2;
-  --border: #33302c;
-  --input: #44403c;
-  --ring: #2dd4bf;
+  --border: #2e2e33;
+  --input: #3d3d44;
+  --ring: #818cf8;
+  /* white-paper card interior tokens (dark theme: dark ink on white) */
+  --card-border: #e4e4ea;
+  --card-muted: #55555e;
 
-  --success: #34d399;
+  --success: #4ade80;
   --success-foreground: #052e16;
-  --success-muted: rgba(52, 211, 153, 0.14);
+  --success-muted: rgba(74, 222, 128, 0.14);
   --warning: #fbbf24;
   --warning-foreground: #451a03;
   --warning-muted: rgba(251, 191, 36, 0.14);
   --danger: #f87171;
   --danger-foreground: #450a0a;
   --danger-muted: rgba(248, 113, 113, 0.14);
-  --info: #38bdf8;
-  --info-muted: rgba(56, 189, 248, 0.12);
+  --info: #a5b4fc;
+  --info-muted: rgba(165, 180, 252, 0.14);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -118,37 +125,40 @@
 
 @media (prefers-color-scheme: dark) {
   :root.auto {
-    --background: #121110;
-    --foreground: #f5f2ea;
-    --card: #1c1a18;
-    --card-foreground: #f5f2ea;
-    --popover: #211f1c;
-    --popover-foreground: #f5f2ea;
-    --primary: #2dd4bf;
-    --primary-foreground: #042f2e;
-    --secondary: #292623;
-    --secondary-foreground: #f5f2ea;
-    --muted: #292623;
-    --muted-foreground: #a8a29e;
-    --accent: #292623;
-    --accent-foreground: #f5f2ea;
+    --background: #141416;
+    --foreground: #f2f2f4;
+    --card: #ffffff;
+    --card-foreground: #1c1c1f;
+    --popover: #1d1d20;
+    --popover-foreground: #f2f2f4;
+    --primary: #818cf8;
+    --primary-foreground: #1e1b4b;
+    --secondary: #232326;
+    --secondary-foreground: #f2f2f4;
+    --muted: #232326;
+    --muted-foreground: #a3a3ad;
+    --accent: #2a2a2e;
+    --accent-foreground: #f2f2f4;
     --destructive: #ef4444;
     --destructive-foreground: #fef2f2;
-    --border: #33302c;
-    --input: #44403c;
-    --ring: #2dd4bf;
+    --border: #2e2e33;
+    --input: #3d3d44;
+    --ring: #818cf8;
+    /* white-paper card interior tokens (dark theme: dark ink on white) */
+    --card-border: #e4e4ea;
+    --card-muted: #55555e;
 
-    --success: #34d399;
+    --success: #4ade80;
     --success-foreground: #052e16;
-    --success-muted: rgba(52, 211, 153, 0.14);
+    --success-muted: rgba(74, 222, 128, 0.14);
     --warning: #fbbf24;
     --warning-foreground: #451a03;
     --warning-muted: rgba(251, 191, 36, 0.14);
     --danger: #f87171;
     --danger-foreground: #450a0a;
     --danger-muted: rgba(248, 113, 113, 0.14);
-    --info: #38bdf8;
-    --info-muted: rgba(56, 189, 248, 0.12);
+    --info: #a5b4fc;
+    --info-muted: rgba(165, 180, 252, 0.14);
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -285,7 +295,7 @@ a {
 .theme-toggle {
   appearance: none;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--popover);
   color: var(--muted-foreground);
   width: 2.25rem;
   height: 2.25rem;
@@ -370,12 +380,21 @@ a {
 
 /* ---- cards ---- */
 
+/* Cards are white "paper" in both themes (per the reference), so their
+   interior text/border colors are pinned to the card-foreground tokens
+   instead of inheriting the (dark-mode) shell colors. */
 .card {
   background: var(--card);
-  border: 1px solid var(--border);
+  color: var(--card-foreground);
+  border: 1px solid var(--card-border, var(--border));
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   box-shadow: var(--shadow-sm);
+}
+
+.card .muted,
+.card .text-sm.muted {
+  color: var(--card-muted, var(--muted-foreground));
 }
 
 .card-header {
@@ -590,6 +609,43 @@ a {
   border-color: color-mix(in srgb, var(--info) 30%, transparent);
 }
 
+/* Badges sitting on white receipt paper: use dark-ink variants of the
+   status colors so they stay readable in both themes. */
+.receipt-card .badge-open,
+.timeline-card .badge-open {
+  background: rgba(22, 101, 52, 0.12);
+  color: #166534;
+  border-color: rgba(22, 101, 52, 0.35);
+}
+
+.receipt-card .badge-closing-soon,
+.timeline-card .badge-closing-soon {
+  background: rgba(180, 83, 9, 0.12);
+  color: #92400e;
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
+.receipt-card .badge-expired,
+.timeline-card .badge-expired {
+  background: rgba(185, 28, 28, 0.1);
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
+.receipt-card .badge-neutral,
+.timeline-card .badge-neutral {
+  background: #ececf1;
+  color: #55555e;
+  border-color: #d8d8e0;
+}
+
+.receipt-card .badge-info,
+.timeline-card .badge-info {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4338ca;
+  border-color: rgba(79, 70, 229, 0.3);
+}
+
 /* ---- stats strip ---- */
 
 .stats-strip {
@@ -600,7 +656,7 @@ a {
 
 .stat {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border, var(--border));
   border-radius: var(--radius-lg);
   padding: var(--space-3) var(--space-4);
   display: flex;
@@ -614,13 +670,13 @@ a {
   font-size: var(--text-2xl);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--stat-color, var(--foreground));
+  color: var(--stat-ink, var(--card-foreground));
   line-height: 1.1;
 }
 
 .stat .stat-label {
   font-size: var(--text-xs);
-  color: var(--muted-foreground);
+  color: var(--card-muted, var(--muted-foreground));
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 600;
@@ -649,11 +705,23 @@ a {
   gap: var(--space-4);
   align-items: center;
   background: var(--card);
-  border: 1px solid var(--border);
+  color: var(--card-foreground);
+  border: 1px solid var(--card-border, var(--border));
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   padding: var(--space-4) var(--space-4) var(--space-5);
   position: relative;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Interior text on the white receipt paper */
+.receipt-card .receipt-meta,
+.receipt-card .deadline-row {
+  color: var(--card-muted, var(--muted-foreground));
+}
+
+.receipt-card .receipt-thumb,
+.receipt-card .receipt-thumb-placeholder {
+  border-color: var(--card-border, var(--border));
 }
 
 /* Perforated thermal-receipt bottom edge: paper zigzag teeth via a
@@ -808,7 +876,7 @@ a {
 
 .timeline-card {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border, var(--border));
   border-radius: var(--radius-lg);
   padding: var(--space-3) var(--space-4);
   display: flex;
@@ -825,12 +893,13 @@ a {
 
 .timeline-card .when {
   font-size: var(--text-sm);
-  color: var(--muted-foreground);
+  color: var(--card-muted, var(--muted-foreground));
 }
 
 .timeline-card .what {
   font-weight: 600;
   font-size: var(--text-sm);
+  color: var(--card-foreground);
 }
 
 /* ---- banner ---- */
@@ -874,7 +943,7 @@ a {
   color: var(--muted-foreground);
   cursor: pointer;
   transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
-  background: color-mix(in srgb, var(--card) 55%, transparent);
+  background: color-mix(in srgb, var(--popover) 60%, transparent);
   font: inherit;
   width: 100%;
 }

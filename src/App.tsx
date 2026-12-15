@@ -25,7 +25,8 @@ function initialThemeMode(): ThemeMode {
   } catch {
     // storage unavailable
   }
-  return 'system';
+  // the reference design is dark-first; new visitors get dark
+  return 'dark';
 }
 
 interface RepoState {
