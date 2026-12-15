@@ -18,7 +18,7 @@ function resolveTheme(mode: ThemeMode): 'light' | 'dark' {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-const THEME_STORAGE_KEY = 'receiptradar-theme-v2';
+const THEME_STORAGE_KEY = 'receiptradar-theme-v3';
 
 function initialThemeMode(): ThemeMode {
   try {
@@ -27,8 +27,9 @@ function initialThemeMode(): ThemeMode {
   } catch {
     // storage unavailable
   }
-  // the reference design is dark-first; visitors get dark unless they opt out
-  return 'dark';
+  // the reference design is light (white panels, light shell); visitors get
+  // light unless they opt into dark via the toggle
+  return 'light';
 }
 
 interface RepoState {

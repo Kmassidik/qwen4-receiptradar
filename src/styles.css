@@ -390,7 +390,14 @@ a {
   border: 1px solid var(--card-border, var(--border));
   border-radius: var(--radius-xl);
   padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+}
+
+/* On the light shell the white panels need a firmer edge + lift to read as
+   separate surfaces; the dark theme keeps its softer shadow. */
+:root:not(.dark) .card {
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(16, 16, 20, 0.06), 0 8px 24px -12px rgba(16, 16, 20, 0.18);
 }
 
 .card .muted,
@@ -838,7 +845,7 @@ a {
   }
 }
 
-/* ---- dashboard (reference: large white panels floating on dark) ---- */
+/* ---- dashboard (large white panels on the shell; light or dark) ---- */
 
 .dashboard {
   display: grid;
@@ -866,8 +873,11 @@ a {
 
 .dash-card {
   box-shadow: var(--shadow-md);
-  border: none;
+  border: 1px solid var(--card-border, var(--border));
 }
+
+/* Light shell: the dash panels are white on near-white, so they rely on the
+   shared light-card edge/shadow (see :root:not(.dark) .card) to separate. */
 
 /* Upcoming deadlines side panel */
 .upcoming-list {
