@@ -18,14 +18,16 @@ function resolveTheme(mode: ThemeMode): 'light' | 'dark' {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+const THEME_STORAGE_KEY = 'receiptradar-theme-v2';
+
 function initialThemeMode(): ThemeMode {
   try {
-    const saved = localStorage.getItem('receiptradar-theme');
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
   } catch {
     // storage unavailable
   }
-  // the reference design is dark-first; new visitors get dark
+  // the reference design is dark-first; visitors get dark unless they opt out
   return 'dark';
 }
 
@@ -53,7 +55,7 @@ export default function App() {
     root.classList.toggle('dark', theme === 'dark');
     root.classList.toggle('auto', themeMode === 'system');
     try {
-      localStorage.setItem('receiptradar-theme', themeMode);
+      localStorage.setItem(THEME_STORAGE_KEY, themeMode);
     } catch {
       // storage unavailable
     }
