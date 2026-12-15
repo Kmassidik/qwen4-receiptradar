@@ -7,7 +7,7 @@ import { runOcr } from './ocr/ocrRunner';
 import { makeThumbnail } from './lib/photo';
 import { buildCsv, downloadCsv } from './lib/csv';
 import { filterReceipts, sortByDeadline, type ReceiptFilter } from './lib/filters';
-import { dueSoonEntries, notificationState, requestNotifications, showReminderNotification, type NotificationState } from './lib/reminders';
+import { dueSoonEntries, notificationState, requestNotifications, showReminderNotification, type DueSoonEntry, type NotificationState } from './lib/reminders';
 
 type View = 'receipts' | 'timeline' | 'add';
 
@@ -186,12 +186,8 @@ export default function App() {
       </header>
 
       <main className="app-main" id="main-content" tabIndex={-1}>
-        {repoState && !repoState.loading && !repoState.error && entries.length > 0 && (
+        {repoState && !repoState.loading && !repoState.error && entries.length > 0 && view === 'receipts' && (
           <StatsStrip entries={entries} today={today} />
-        )}
-
-        {dueSoon.length > 0 && view !== 'add' && (
-          <DueSoonBanner entries={dueSoon} notifState={notifState} onEnable={enableNotifications} />
         )}
 
         {view === 'receipts' && (
@@ -202,6 +198,9 @@ export default function App() {
             entries={filtered}
             totalCount={entries.length}
             today={today}
+            dueSoon={dueSoon}
+            notifState={notifState}
+            onEnableNotifications={enableNotifications}
             onDelete={handleDeleted}
             onExport={exportCsv}
             onAdd={() => setView('add')}
@@ -253,7 +252,7 @@ function StatsStrip({ entries, today }: { entries: ReceiptWithDeadlines[]; today
 }
 
 function DueSoonBanner({ entries, notifState, onEnable }: {
-  entries: ReturnType<typeof dueSoonEntries>;
+  entries: DueSoonEntry[];
   notifState: NotificationState;
   onEnable: () => void;
 }) {
@@ -285,13 +284,16 @@ function DueSoonBanner({ entries, notifState, onEnable }: {
 
 // ---------------------------------------------------------------- receipts view
 
-function ReceiptsView({ state, filter, setFilter, entries, totalCount, today, onDelete, onExport, onAdd }: {
+function ReceiptsView({ state, filter, setFilter, entries, totalCount, today, dueSoon, notifState, onEnableNotifications, onDelete, onExport, onAdd }: {
   state: RepoState | null;
   filter: ReceiptFilter;
   setFilter: (f: ReceiptFilter) => void;
   entries: ReceiptWithDeadlines[];
   totalCount: number;
   today: string;
+  dueSoon: DueSoonEntry[];
+  notifState: NotificationState;
+  onEnableNotifications: () => void;
   onDelete: (id: string) => void;
   onExport: () => void;
   onAdd: () => void;
@@ -309,46 +311,136 @@ function ReceiptsView({ state, filter, setFilter, entries, totalCount, today, on
 
   const hasFilters = Boolean(filter.query || filter.from || filter.to || filter.status);
 
+  const upcoming = useMemo(() => {
+    const rows: Array<{
+      id: string;
+      receiptId: string;
+      kind: 'return' | 'warranty';
+      endsOn: string;
+      daysLeft: number;
+      status: 'open' | 'closing-soon' | 'expired';
+    }> = [];
+    for (const entry of entries) {
+      for (const d of entry.deadlines) {
+        const [ty, tm, td] = today.split('-').map(Number);
+        const [ey, em, ed] = d.endsOn.split('-').map(Number);
+        const daysLeft = Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(ty, tm - 1, td)) / 86400000);
+        rows.push({
+          id: d.id,
+          receiptId: entry.receipt.id,
+          kind: d.kind,
+          endsOn: d.endsOn,
+          daysLeft,
+          status: deadlineStatus(d.endsOn, today),
+        });
+      }
+    }
+    const rank = (r: typeof rows[number]) => (r.status === 'expired' ? 1 : 0);
+    rows.sort((a, b) => {
+      if (rank(a) !== rank(b)) return rank(a) - rank(b);
+      return a.daysLeft - b.daysLeft;
+    });
+    return rows;
+  }, [entries, today]);
+
+  const upcomingActive = upcoming.filter((u) => u.status !== 'expired').slice(0, 6);
+
   return (
-    <section className="stack" aria-label="Receipts">
-      <div className="card">
-        <div className="card-header">
-          <h2>Your receipts</h2>
-          <div className="row">
-            <button type="button" className="btn btn-secondary btn-sm" data-testid="export-csv" onClick={onExport} disabled={totalCount === 0}>
-              Export CSV
-            </button>
-            <button type="button" className="btn btn-primary btn-sm" data-testid="add-receipt-btn" onClick={onAdd}>
-              + Add receipt
-            </button>
-          </div>
-        </div>
-
-        <FilterBar filter={filter} setFilter={setFilter} />
-
-        {totalCount === 0 ? (
-          <EmptyState
-            icon="🧾"
-            title="No receipts yet"
-            body="Add your first receipt manually, or snap a photo and let on-device OCR fill it in for you. Nothing leaves this device."
-            action={<button type="button" className="btn btn-primary" onClick={onAdd}>Add your first receipt</button>}
-          />
-        ) : entries.length === 0 ? (
-          <EmptyState
-            icon="🔍"
-            title="No receipts match your filters"
-            body="Try a different store name, item, date range or status."
-            action={hasFilters ? <button type="button" className="btn btn-secondary" onClick={() => setFilter({})}>Clear filters</button> : undefined}
-          />
-        ) : (
-          <ul className="receipt-list">
-            {entries.map((entry) => (
-              <ReceiptCard key={entry.receipt.id} entry={entry} today={today} onDelete={onDelete} />
-            ))}
-          </ul>
+    <section className="dashboard" aria-label="Receipts">
+      <div className="dash-main">
+        {dueSoon.length > 0 && (
+          <DueSoonBanner entries={dueSoon} notifState={notifState} onEnable={onEnableNotifications} />
         )}
+        <div className="card dash-card">
+          <div className="card-header">
+            <h2>Your receipts</h2>
+            <div className="row">
+              <button type="button" className="btn btn-secondary btn-sm" data-testid="export-csv" onClick={onExport} disabled={totalCount === 0}>
+                Export CSV
+              </button>
+              <button type="button" className="btn btn-primary btn-sm" data-testid="add-receipt-btn" onClick={onAdd}>
+                + Add receipt
+              </button>
+            </div>
+          </div>
+
+          <FilterBar filter={filter} setFilter={setFilter} />
+
+          {totalCount === 0 ? (
+            <EmptyState
+              icon="🧾"
+              title="No receipts yet"
+              body="Add your first receipt manually, or snap a photo and let on-device OCR fill it in for you. Nothing leaves this device."
+              action={<button type="button" className="btn btn-primary" onClick={onAdd}>Add your first receipt</button>}
+            />
+          ) : entries.length === 0 ? (
+            <EmptyState
+              icon="🔍"
+              title="No receipts match your filters"
+              body="Try a different store name, item, date range or status."
+              action={hasFilters ? <button type="button" className="btn btn-secondary" onClick={() => setFilter({})}>Clear filters</button> : undefined}
+            />
+          ) : (
+            <ul className="receipt-list">
+              {entries.map((entry) => (
+                <ReceiptCard key={entry.receipt.id} entry={entry} today={today} onDelete={onDelete} />
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      <div className="dash-side">
+        <aside className="card dash-card" aria-hidden="true">
+          <div className="card-header">
+            <h2>Upcoming</h2>
+            <span className="hint">Soonest first</span>
+          </div>
+          {upcomingActive.length === 0 ? (
+            <p className="text-sm muted">No upcoming deadlines. Add a receipt to start tracking.</p>
+          ) : (
+            <ul className="upcoming-list">
+              {upcomingActive.map((u) => (
+                <li key={u.id} className="upcoming-item">
+                  <span className={`timeline-dot timeline-dot-${u.status}`} aria-hidden="true" />
+                  <div className="upcoming-body">
+                    <div className="upcoming-store">
+                      {u.kind === 'return' ? 'Return window' : 'Warranty'}
+                    </div>
+                    <div className="upcoming-sub">
+                      {u.daysLeft >= 0 ? `${u.daysLeft}d left` : 'expired'}
+                    </div>
+                  </div>
+                  <span className={`badge badge-${u.status}`}>{statusLabel(u.status)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </aside>
+
+        <aside className="card dash-card" aria-label="Quick add">
+          <div className="card-header">
+            <h2>Quick add</h2>
+            <span className="hint">Manual entry</span>
+          </div>
+          <QuickAdd onAdd={onAdd} />
+        </aside>
       </div>
     </section>
+  );
+}
+
+function QuickAdd({ onAdd }: { onAdd: () => void }) {
+  return (
+    <div className="quick-add">
+      <p className="text-sm muted">Add a purchase and ReceiptRadar tracks its return window and warranty deadlines for you.</p>
+      <button type="button" className="btn btn-primary" onClick={onAdd}>
+        + Add receipt
+      </button>
+      <button type="button" className="btn btn-secondary" onClick={onAdd}>
+        📷 Snap &amp; scan a receipt
+      </button>
+    </div>
   );
 }
 
