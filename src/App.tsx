@@ -474,18 +474,34 @@ function ReceiptCard({ entry, today, onDelete }: { entry: ReceiptWithDeadlines; 
     : entry.items.length === 1
       ? entry.items[0].name
       : `${entry.items.length} items`;
+  const initials = receipt.storeName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
 
   return (
     <li className="receipt-card">
       {thumbUrl
         ? <img className="receipt-thumb" src={thumbUrl} alt={`Photo of ${receipt.storeName} receipt`} />
-        : <span className="receipt-thumb-placeholder" aria-hidden="true">🧾</span>}
+        : (
+          <span className="receipt-thumb-placeholder slip" aria-hidden="true">
+            <span className="slip-monogram">{initials}</span>
+            <span className="slip-lines">
+              <span /><span /><span />
+            </span>
+          </span>
+        )}
 
       <div className="receipt-body">
         <div className="receipt-title">
           <strong>{receipt.storeName}</strong>
-          <span className="badge badge-neutral">{receipt.currency}</span>
+        </div>
+        <div className="receipt-title">
           {receipt.storeKey === undefined && <StoreKeyBadge storeName={receipt.storeName} />}
+          <span className="badge badge-neutral">{receipt.currency}</span>
         </div>
         <div className="receipt-meta">
           <span>{receipt.purchaseDate}</span>

@@ -1,41 +1,41 @@
 :root {
-  /* ---- color tokens: light theme (kept for the theme toggle) ---- */
-  --background: #f4f4f6;
-  --foreground: #1c1c1f;
-  --card: #ffffff;
-  --card-foreground: #1c1c1f;
-  --popover: #ffffff;
-  --popover-foreground: #1c1c1f;
-  /* indigo-violet brand signal (from the reference's chip palette) */
-  --primary: #4f46e5;
-  --primary-foreground: #eef2ff;
-  --secondary: #e9e9ee;
-  --secondary-foreground: #1c1c1f;
-  --muted: #e9e9ee;
-  --muted-foreground: #55555e;
-  --accent: #e4e4ea;
-  --accent-foreground: #1c1c1f;
-  --destructive: #dc2626;
+  /* ---- color tokens: light theme — Editorial Paper (warm newsprint) ---- */
+  --background: #f2efe9;
+  --foreground: #1f1c18;
+  --card: #fffdf9;
+  --card-foreground: #1f1c18;
+  --popover: #fffdf9;
+  --popover-foreground: #1f1c18;
+  /* terracotta brand signal */
+  --primary: #c85a32;
+  --primary-foreground: #ffffff;
+  --secondary: #e4dfd5;
+  --secondary-foreground: #1f1c18;
+  --muted: #e4dfd5;
+  --muted-foreground: #665f55;
+  --accent: #d8d2c6;
+  --accent-foreground: #1f1c18;
+  --destructive: #991b1b;
   --destructive-foreground: #fef2f2;
-  --border: #dcdce2;
-  --input: #c9c9d2;
-  --ring: #4f46e5;
-  /* white-paper card interior tokens (light theme: same as shell) */
-  --card-border: #e4e4ea;
-  --card-muted: #55555e;
+  --border: #d4cec2;
+  --input: #e3ddd1;
+  --ring: #c85a32;
+  /* ivory-paper card interior tokens */
+  --card-border: #e3ddd1;
+  --card-muted: #665f55;
 
   /* semantic status colors (deadline states) */
   --success: #15803d;
   --success-foreground: #f0fdf4;
-  --success-muted: rgba(21, 128, 61, 0.12);
-  --warning: #b45309;
-  --warning-foreground: #fffbeb;
-  --warning-muted: rgba(180, 83, 9, 0.12);
-  --danger: #dc2626;
+  --success-muted: rgba(21, 128, 61, 0.11);
+  --warning: #c2410c;
+  --warning-foreground: #fff7ed;
+  --warning-muted: rgba(194, 65, 12, 0.12);
+  --danger: #991b1b;
   --danger-foreground: #fef2f2;
-  --danger-muted: rgba(220, 38, 38, 0.1);
-  --info: #4f46e5;
-  --info-muted: rgba(79, 70, 229, 0.1);
+  --danger-muted: rgba(153, 27, 27, 0.1);
+  --info: #b24b25;
+  --info-muted: rgba(200, 90, 50, 0.11);
 
   /* ---- spacing scale (4px base) ---- */
   --space-1: 0.25rem;
@@ -65,9 +65,9 @@
   --radius-full: 9999px;
 
   /* ---- shadows ---- */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 1px 2px rgba(31, 28, 24, 0.04);
+  --shadow-md: 0 4px 16px -4px rgba(31, 28, 24, 0.08), 0 1px 2px rgba(31, 28, 24, 0.04);
+  --shadow-lg: 0 12px 32px rgba(31, 28, 24, 0.14);
 
   /* ---- motion ---- */
   --transition-fast: 120ms ease;
@@ -337,45 +337,46 @@ a {
   flex-wrap: wrap;
 }
 
-/* ---- nav tabs ---- */
+/* ---- nav tabs (pill buttons, per the editorial-paper reference) ---- */
 
 .tab-list {
   display: flex;
-  gap: var(--space-1);
-  background: var(--secondary);
-  border-radius: var(--radius-lg);
-  padding: var(--space-1);
-  width: fit-content;
+  align-items: center;
+  gap: var(--space-2);
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
 }
 
 .tab-button {
   appearance: none;
-  border: none;
-  background: transparent;
+  border: 1px solid transparent;
+  background: var(--secondary);
   color: var(--muted-foreground);
   font: inherit;
   font-size: var(--text-sm);
-  font-weight: 550;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 0 var(--space-4);
+  min-height: 36px;
+  border-radius: var(--radius-full);
   cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .tab-button:hover {
+  background: var(--accent);
   color: var(--foreground);
 }
 
 .tab-button[aria-selected="true"] {
   background: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: var(--shadow-sm);
 }
 
 .tab-button[aria-selected="true"]:hover {
+  background: var(--primary);
   color: var(--primary-foreground);
 }
 
@@ -393,11 +394,11 @@ a {
   box-shadow: var(--shadow-md);
 }
 
-/* On the light shell the white panels need a firmer edge + lift to read as
-   separate surfaces; the dark theme keeps its softer shadow. */
+/* On the warm newsprint shell the ivory panels lift softly (reference:
+   --shadow-card); the dark theme keeps its heavier shadow. */
 :root:not(.dark) .card {
-  border-color: var(--border);
-  box-shadow: 0 1px 2px rgba(16, 16, 20, 0.06), 0 8px 24px -12px rgba(16, 16, 20, 0.18);
+  border-color: var(--card-border);
+  box-shadow: var(--shadow-md);
 }
 
 .card .muted,
@@ -431,11 +432,11 @@ a {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   border: 1px solid transparent;
   font: inherit;
   font-size: var(--text-sm);
-  font-weight: 550;
+  font-weight: 600;
   padding: var(--space-2) var(--space-4);
   cursor: pointer;
   transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
@@ -522,13 +523,14 @@ a {
 .textarea {
   appearance: none;
   width: 100%;
-  background: var(--popover);
-  border: 1px solid var(--input);
+  background: #ffffff;
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
   color: var(--foreground);
   font: inherit;
   font-size: var(--text-sm);
   padding: var(--space-2) var(--space-3);
+  min-height: 40px;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -582,27 +584,27 @@ a {
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   font-weight: 600;
-  padding: 0.125rem var(--space-2);
+  padding: 0.15rem var(--space-2);
   border: 1px solid transparent;
   white-space: nowrap;
 }
 
 .badge-open {
-  background: var(--success-muted);
-  color: var(--success);
-  border-color: color-mix(in srgb, var(--success) 35%, transparent);
+  background: rgba(21, 128, 61, 0.11);
+  color: #15803d;
+  border-color: transparent;
 }
 
 .badge-closing-soon {
-  background: var(--warning-muted);
-  color: var(--warning);
-  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+  background: rgba(194, 65, 12, 0.12);
+  color: #c2410c;
+  border-color: transparent;
 }
 
 .badge-expired {
-  background: var(--danger-muted);
-  color: var(--destructive);
-  border-color: color-mix(in srgb, var(--destructive) 35%, transparent);
+  background: rgba(153, 27, 27, 0.1);
+  color: #991b1b;
+  border-color: transparent;
 }
 
 .badge-neutral {
@@ -612,46 +614,46 @@ a {
 }
 
 .badge-info {
-  background: var(--info-muted);
-  color: var(--info);
-  border-color: color-mix(in srgb, var(--info) 30%, transparent);
+  background: rgba(200, 90, 50, 0.11);
+  color: #b24b25;
+  border-color: transparent;
 }
 
-/* Badges sitting on white receipt paper: use dark-ink variants of the
-   status colors so they stay readable in both themes. */
+/* Badges sitting on ivory receipt paper: same pill palette, fixed so they
+   stay readable in the dark theme too. */
 .receipt-card .badge-open,
 .timeline-card .badge-open {
-  background: rgba(22, 101, 52, 0.12);
-  color: #166534;
-  border-color: rgba(22, 101, 52, 0.35);
+  background: rgba(21, 128, 61, 0.11);
+  color: #15803d;
+  border-color: transparent;
 }
 
 .receipt-card .badge-closing-soon,
 .timeline-card .badge-closing-soon {
-  background: rgba(180, 83, 9, 0.12);
-  color: #92400e;
-  border-color: rgba(180, 83, 9, 0.35);
+  background: rgba(194, 65, 12, 0.12);
+  color: #c2410c;
+  border-color: transparent;
 }
 
 .receipt-card .badge-expired,
 .timeline-card .badge-expired {
-  background: rgba(185, 28, 28, 0.1);
-  color: #b91c1c;
-  border-color: rgba(185, 28, 28, 0.35);
+  background: rgba(153, 27, 27, 0.1);
+  color: #991b1b;
+  border-color: transparent;
 }
 
 .receipt-card .badge-neutral,
 .timeline-card .badge-neutral {
-  background: #ececf1;
-  color: #55555e;
-  border-color: #d8d8e0;
+  background: #f7f4ed;
+  color: #665f55;
+  border-color: #e3ddd1;
 }
 
 .receipt-card .badge-info,
 .timeline-card .badge-info {
-  background: rgba(79, 70, 229, 0.1);
-  color: #4338ca;
-  border-color: rgba(79, 70, 229, 0.3);
+  background: rgba(200, 90, 50, 0.11);
+  color: #b24b25;
+  border-color: transparent;
 }
 
 /* ---- stats strip ---- */
@@ -664,13 +666,19 @@ a {
 
 .stat {
   background: var(--card);
-  border: 1px solid var(--card-border, var(--border));
+  border: none;
+  border-top: 3px solid var(--stat-color, var(--primary));
   border-radius: var(--radius-lg);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  border-top: 3px solid var(--stat-color, var(--primary));
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast);
+}
+
+.stat:hover {
+  transform: translateY(-1px);
 }
 
 .stat .stat-value {
@@ -701,12 +709,13 @@ a {
 .receipt-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7, 2rem);
+  gap: var(--space-4);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Receipt cards: elevated ivory cards (reference), no perforation. */
 .receipt-card {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -714,15 +723,14 @@ a {
   align-items: center;
   background: var(--card);
   color: var(--card-foreground);
-  border: 1px solid var(--card-border, var(--border));
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  padding: var(--space-5) var(--space-5) var(--space-6);
-  position: relative;
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
-/* Interior text on the white receipt paper */
+/* Interior text on the ivory paper */
 .receipt-card .receipt-meta,
 .receipt-card .deadline-row {
   color: var(--card-muted, var(--muted-foreground));
@@ -733,50 +741,66 @@ a {
   border-color: var(--card-border, var(--border));
 }
 
-/* Perforated thermal-receipt bottom edge: paper zigzag teeth via a
-   conic mask (one downward triangle per 1rem tile). */
-.receipt-card::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.5rem;
-  height: 0.5rem;
-  background: var(--card);
-  -webkit-mask-image: conic-gradient(from 315deg at 50% 100%, #000 90deg, #0000 0);
-  mask-image: conic-gradient(from 315deg at 50% 100%, #000 90deg, #0000 0);
-  -webkit-mask-size: 1rem 100%;
-  mask-size: 1rem 100%;
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-}
-
 .receipt-card:hover {
-  border-color: var(--input);
-  box-shadow: var(--shadow-md);
   transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
 }
 
+/* Crisp paper-slip thumbnail (reference) */
 .receipt-thumb {
-  width: 4.25rem;
-  height: 4.25rem;
-  border-radius: var(--radius-md);
+  width: 3.25rem;
+  height: 3.6rem;
+  border-radius: 10px;
   object-fit: cover;
-  background: var(--secondary);
-  border: 1px solid var(--border);
+  background: #f7f4ed;
+  border: 1px solid var(--card-border);
 }
 
 .receipt-thumb-placeholder {
-  width: 4.25rem;
-  height: 4.25rem;
-  border-radius: var(--radius-md);
-  background: var(--secondary);
-  border: 1px dashed var(--input);
+  width: 3.25rem;
+  height: 3.6rem;
+  border-radius: 10px;
+  background: #f7f4ed;
+  border: 1px solid var(--card-border);
   display: grid;
   place-items: center;
   color: var(--muted-foreground);
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
 }
+
+/* Paper-slip placeholder content (reference): monogram + ruled lines */
+.receipt-thumb-placeholder.slip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7px 7px 6px;
+  place-items: stretch;
+}
+
+.slip-monogram {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--card-foreground);
+}
+
+.slip-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slip-lines span {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #d4d4de;
+}
+
+.slip-lines span:nth-child(1) { width: 100%; }
+.slip-lines span:nth-child(2) { width: 72%; }
+.slip-lines span:nth-child(3) { width: 85%; background-color: var(--primary); }
 
 .receipt-body {
   min-width: 0;
@@ -893,10 +917,10 @@ a {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--card-border, var(--border));
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--secondary) 40%, transparent);
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
+  background: #f7f4ed;
 }
 
 .upcoming-item .timeline-dot {
@@ -980,9 +1004,9 @@ a {
 .timeline-dot-expired { background: var(--muted-foreground); }
 
 .timeline-card {
-  background: var(--card);
-  border: 1px solid var(--card-border, var(--border));
-  border-radius: var(--radius-lg);
+  background: #f7f4ed;
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
   padding: var(--space-3) var(--space-4);
   display: flex;
   align-items: center;
@@ -993,7 +1017,7 @@ a {
 }
 
 .timeline-card:hover {
-  border-color: var(--input);
+  border-color: var(--accent);
 }
 
 .timeline-card .when {
@@ -1020,9 +1044,9 @@ a {
 }
 
 .banner-warning {
-  background: var(--warning-muted);
-  border-color: color-mix(in srgb, var(--warning) 40%, transparent);
-  color: var(--foreground);
+  background: rgba(194, 65, 12, 0.08);
+  border-color: rgba(194, 65, 12, 0.24);
+  color: #9a3412;
 }
 
 .banner .banner-icon {
